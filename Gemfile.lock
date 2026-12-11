@@ -171,7 +171,7 @@ DEPENDENCIES
   webrick (~> 1.8)
 
 RUBY VERSION
-   ruby 3.3.10p183
+   ruby 3.3.14p208
 
 BUNDLED WITH
    2.5.22
