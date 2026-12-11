@@ -4,7 +4,7 @@ layout: base
 
 <div class="home">
   <section>
-    <p class="section-label">// writing</p>
+    <h1 class="section-label">Writing</h1>
 
     {%- if site.paginate -%}
       {%- assign posts = paginator.posts -%}
@@ -25,7 +25,7 @@ layout: base
     {%- else -%}
       <div class="blog-empty">
         <span>no posts yet</span>
-        <span class="hint">// check back soon</span>
+        <span class="hint">Check back soon</span>
       </div>
     {%- endif -%}
   </section>

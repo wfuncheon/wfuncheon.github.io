@@ -4,31 +4,19 @@ layout: base
 
 <div class="home">
 
-  <!-- Terminal Hero -->
-  <section class="fade-in">
-    <div class="terminal-window">
-      <div class="terminal-bar">
-        <span class="dot dot-red"></span>
-        <span class="dot dot-yellow"></span>
-        <span class="dot dot-green"></span>
-        <span class="terminal-label">bill@williamfuncheon.com — ~</span>
-      </div>
-      <div class="terminal-body">
-        <p><span class="prompt">~$</span> whoami</p>
-        <p class="output-em">Bill Funcheon</p>
-        <p class="output">Software Engineer &mdash; Boston, MA</p>
-        <p>&nbsp;</p>
-        <p><span class="prompt">~$</span> cat interests.txt</p>
-        <p class="output">distributed systems, open source, building things</p>
-        <p>&nbsp;</p>
-        <p><span class="prompt">~$</span> <span class="cursor">&#9607;</span></p>
-      </div>
+  <section class="intro" aria-labelledby="intro-title">
+    <h1 id="intro-title">Bill Funcheon</h1>
+    <p class="intro-subtitle">Software Engineer &mdash; San Francisco, CA</p>
+    {%- if site.data.projects and site.data.projects.size > 0 -%}
+    <div class="intro-links">
+      <a href="#projects">View my work</a>
     </div>
+    {%- endif -%}
   </section>
 
   <!-- About -->
-  <section class="fade-in">
-    <p class="section-label">// about</p>
+  <section>
+    <h2 class="section-label">About</h2>
     <div class="about-body prose">
       {{ content }}
     </div>
@@ -36,8 +24,8 @@ layout: base
 
   <!-- Projects -->
   {%- if site.data.projects and site.data.projects.size > 0 -%}
-  <section class="fade-in">
-    <p class="section-label">// projects</p>
+  <section>
+    <h2 id="projects" class="section-label">Projects</h2>
     <div class="project-grid">
       {%- for project in site.data.projects -%}
       <div class="project-card">
@@ -64,25 +52,20 @@ layout: base
   {%- endif -%}
 
   <!-- Writing -->
-  {%- assign posts = site.posts | limit: 3 -%}
-  <section class="fade-in">
-    <p class="section-label">// writing</p>
-    {%- if posts.size > 0 -%}
+  {%- assign posts = site.posts -%}
+  {%- if posts.size > 0 -%}
+  <section>
+    <h2 class="section-label">Writing</h2>
     <ul class="post-list">
       {%- assign date_format = "%b %-d, %Y" -%}
-      {%- for post in posts -%}
+      {%- for post in posts limit:3 -%}
       <li>
         <span class="post-meta">{{ post.date | date: date_format }}</span>
         <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
       </li>
       {%- endfor -%}
     </ul>
-    {%- else -%}
-    <div class="blog-empty">
-      <span>posts incoming</span>
-      <span class="hint">// check back soon</span>
-    </div>
-    {%- endif -%}
   </section>
+  {%- endif -%}
 
 </div>
